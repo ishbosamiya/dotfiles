@@ -1324,3 +1324,7 @@ Set temporary buffer local key binding.
 ;; (use-package diff-hl
 ;;   :ensure t
 ;;   :config (global-diff-hl-mode))
+
+;; remove limit on line length before [...] button is added to expand
+;; the line in `compilation-mode`
+(setq compilation-max-output-line-length nil)
