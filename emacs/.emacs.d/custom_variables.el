@@ -24,9 +24,9 @@
 	lsp-ui lua-mode magit nix-mode nix-repl olivetti org pdf-tools
 	projectile restart-emacs rg rust-mode scad-mode scad-preview
 	simple-httpd smex sourcepawn-mode sourcetrail
-	string-inflection suggest typescript-mode undo-fu-session
-	unfill which-key winner-mode writegood-mode yaml-mode
-	yasnippet zoxide))
+	string-inflection subed suggest typescript-mode
+	undo-fu-session unfill which-key winner-mode writegood-mode
+	yaml-mode yasnippet zoxide))
  '(safe-local-variable-values
    '((ggtags-mode) (eval setenv "GO111MODULE" "on")
      (eval setenv "LD_LIBRARY_PATH"

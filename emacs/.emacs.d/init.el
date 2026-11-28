@@ -1328,3 +1328,29 @@ Set temporary buffer local key binding.
 ;; remove limit on line length before [...] button is added to expand
 ;; the line in `compilation-mode`
 (setq compilation-max-output-line-length nil)
+
+;; for editting subtitles
+(use-package subed
+  :ensure t
+  :bind (("C-c SPC" . subed-mpv-toggle-pause))
+  :config
+  ;; Remember cursor position between sessions
+  (add-hook 'subed-mode-hook 'save-place-local-mode)
+  ;; Break lines automatically while typing
+  (add-hook 'subed-mode-hook 'turn-on-auto-fill)
+  ;; Break lines at 40 characters
+  (add-hook 'subed-mode-hook (lambda () (setq-local fill-column 40)))
+  ;; Some reasonable defaults
+  (add-hook 'subed-mode-hook 'subed-enable-pause-while-typing)
+  ;; As the player moves, update the point to show the current subtitle
+  (add-hook 'subed-mode-hook 'subed-enable-sync-point-to-player)
+  ;; As your point moves in Emacs, update the player to start at the current subtitle
+  (add-hook 'subed-mode-hook 'subed-enable-sync-player-to-point)
+  ;; Replay subtitles as you adjust their start or stop time with M-[, M-], M-{, or M-}
+  (add-hook 'subed-mode-hook 'subed-enable-replay-adjusted-subtitle)
+  ;; Loop over subtitles
+  (add-hook 'subed-mode-hook 'subed-enable-loop-over-current-subtitle)
+  ;; Show characters per second
+  (add-hook 'subed-mode-hook 'subed-enable-show-cps)
+  ;; show waveform
+  (add-hook 'subed-mode-hook 'subed-waveform-minor-mode))
